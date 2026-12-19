@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  --canvas: #F4F7FA;
+  --surface: #FFFFFF;
+  --surface-subtle: #EBF0F5;
+  --ink: #0F2233;
+  --ink-muted: #4C6278;
+  --line: #D5E0EB;
+  --ocean: #0C2338;
+  --ocean-mid: #143A5A;
+  --ocean-accent: #0B69A3;
+  --emerald: #0D8A65;
+  --emerald-dark: #096B4E;
+  --gold: #D98A16;
+  --coral: #C84630;
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background-color: var(--canvas);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Smooth compositor-only animations */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gentlePulseGlow {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-route-dash {
+  animation: routeDash 2.2s linear infinite;
+}
+
+.animate-pin-glow {
+  animation: gentlePulseGlow 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop-in,
+  .animate-route-dash,
+  .animate-pin-glow,
+  .animate-float-slow {
+    animation: none !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.dragging-card {
+  opacity: 0.55;
+  transform: scale(0.97);
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Giải cứu nhà thám hiểm – Hành trình khám phá châu Phi",
+  "description": "Trò chơi học tập tương tác môn Lịch sử và Địa lí lớp 7 – Bài 9: Vị trí địa lí, đặc điểm tự nhiên châu Phi (Bộ Kết nối tri thức với cuộc sống).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
